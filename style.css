@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+:root {
+    --primary-color: #8EC5FC;
+    --primary-gradient: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+    --secondary-color: #E0C3FC;
+    --accent-color: #FFB7B2;
+    --text-color: #4A4A4A;
+    --bg-color: #FDFCF0;
+    --white: #ffffff;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    --border-radius: 16px;
+    --font-main: 'Noto Sans KR', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-image: linear-gradient(to top, #fbc2eb 0%, #a6c1ee 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    padding: 20px;
+}
+
+.app-container {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    width: 100%;
+    max-width: 800px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    padding: 30px;
+    overflow: hidden;
+    min-height: 600px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #8EC5FC;
+    margin-bottom: 10px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.view-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    color: #888;
+}
+
+.view-btn.active {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(161, 196, 253, 0.5);
+}
+
+#listViewBtn {
+    color: #ff6b6b;
+}
+
+#listViewBtn.active {
+    background: linear-gradient(120deg, #ff6b6b 0%, #ff8e8e 100%);
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+input[type="text"],
+input[type="date"] {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    font-family: var(--font-main);
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+    border-color: var(--secondary-color);
+}
+
+#addBtn {
+    padding: 12px 24px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#addBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(224, 195, 252, 0.5);
+}
+
+/* List View Styles */
+.view-section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.view-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#todoList {
+    list-style: none;
+}
+
+.todo-item {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s;
+}
+
+.todo-item:hover {
+    transform: scale(1.01);
+}
+
+.todo-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.todo-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.todo-date {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.todo-actions button {
+    margin-left: 5px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.edit-btn {
+    background-color: #FFDAC1;
+    color: #555;
+}
+
+.delete-btn {
+    background-color: #FFB7B2;
+    color: white;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #bbb;
+}
+
+/* Calendar View Styles */
+.calendar-container {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header h2 {
+    font-size: 1.5rem;
+    color: #4A4A4A;
+}
+
+.month-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #888;
+    padding: 5px 10px;
+    border-radius: 50%;
+}
+
+.month-btn:hover {
+    background-color: #f5f5f5;
+    color: var(--primary-color);
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 700;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background-color: #eee;
+    border: 1px solid #eee;
+}
+
+.calendar-day {
+    background: white;
+    min-height: 100px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.day-number {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+.calendar-day.today .day-number {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.calendar-day.other-month {
+    background-color: #fcfcfc;
+    color: #ddd;
+}
+
+.calendar-todo {
+    font-size: 0.75rem;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background-color: #E2F0CB;
+    color: #555;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.calendar-todo.completed {
+    background-color: #f0f0f0;
+    text-decoration: line-through;
+    color: #bbb;
+}
+
+@media (max-width: 600px) {
+    .calendar-day {
+        min-height: 60px;
+        font-size: 0.8rem;
+    }
+
+    .calendar-todo {
+        font-size: 0.6rem;
+    }
+
+    .app-container {
+        padding: 15px;
+    }
+}

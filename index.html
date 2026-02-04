@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>투두리스트</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                transform: translateX(-10px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        .animate-slide-right {
+            animation: slideRight 0.3s ease-out;
+        }
+
+        .todo-item {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .todo-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .calendar-day {
+            transition: all 0.2s ease;
+        }
+
+        .calendar-day:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .checkbox-custom {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .checkbox-custom:hover {
+            transform: scale(1.1);
+        }
+
+        .todo-badge {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .todo-badge:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Smooth transitions for view switching */
+        .view-section {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .view-section.hidden {
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-neutral-50">
+    <!-- Background Pattern -->
+    <div class="fixed inset-0 -z-10">
+        <div
+            class="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]">
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 py-8 md:py-12">
+        <!-- Header -->
+        <div class="mb-8 animate-fade-in-up">
+            <div class="flex items-center justify-center gap-3 mb-2">
+                <div class="w-12 h-12 bg-black rounded-2xl flex items-center justify-center text-2xl shadow-lg">
+                    ✓
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black text-neutral-900 tracking-tight">
+                    투두리스트
+                </h1>
+            </div>
+            <p class="text-center text-neutral-500 text-sm md:text-base">
+                심플하고 강력한 할 일 관리
+            </p>
+        </div>
+
+        <!-- Main Container -->
+        <div class="bg-white rounded-3xl shadow-sm border border-neutral-200 p-6 md:p-8 animate-scale-in">
+            <!-- View Toggle -->
+            <div class="flex gap-2 mb-6 p-1 bg-neutral-100 rounded-2xl w-fit mx-auto">
+                <button id="listViewBtn"
+                    class="view-btn px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 bg-black text-white shadow-sm">
+                    리스트
+                </button>
+                <button id="calendarViewBtn"
+                    class="view-btn px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 text-neutral-600 hover:text-neutral-900">
+                    달력
+                </button>
+            </div>
+
+            <!-- Input Section -->
+            <div class="mb-8">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <input type="text" id="todoInput" placeholder="할 일을 입력하세요"
+                        class="flex-1 px-4 py-3.5 rounded-xl border border-neutral-200 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900 focus:ring-opacity-5 outline-none transition-all duration-200 text-sm">
+                    <input type="date" id="todoDate"
+                        class="px-4 py-3.5 rounded-xl border border-neutral-200 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900 focus:ring-opacity-5 outline-none transition-all duration-200 text-sm">
+                    <button id="addBtn"
+                        class="btn-primary px-6 py-3.5 bg-black hover:bg-neutral-800 text-white font-semibold rounded-xl transition-all duration-200 text-sm shadow-sm hover:shadow-md active:scale-95">
+                        추가하기
+                    </button>
+                </div>
+            </div>
+
+            <!-- List View -->
+            <div id="listView" class="view-section">
+                <div class="space-y-2">
+                    <ul id="todoList" class="space-y-2">
+                        <!-- Todo items will be inserted here -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div id="calendarView" class="view-section hidden">
+                <div class="bg-neutral-50 rounded-2xl p-6 border border-neutral-100">
+                    <!-- Calendar Header -->
+                    <div class="flex justify-between items-center mb-6">
+                        <button id="prevMonth"
+                            class="w-10 h-10 rounded-xl bg-white hover:bg-neutral-100 border border-neutral-200 transition-all duration-200 flex items-center justify-center text-neutral-700 hover:text-neutral-900 active:scale-95">
+                            ←
+                        </button>
+                        <h2 id="currentMonthYear" class="text-xl font-bold text-neutral-900">
+                            2024년 5월
+                        </h2>
+                        <button id="nextMonth"
+                            class="w-10 h-10 rounded-xl bg-white hover:bg-neutral-100 border border-neutral-200 transition-all duration-200 flex items-center justify-center text-neutral-700 hover:text-neutral-900 active:scale-95">
+                            →
+                        </button>
+                    </div>
+
+                    <!-- Weekdays -->
+                    <div class="grid grid-cols-7 gap-2 mb-2">
+                        <div class="text-center font-semibold text-red-500 py-2 text-sm">일</div>
+                        <div class="text-center font-semibold text-neutral-700 py-2 text-sm">월</div>
+                        <div class="text-center font-semibold text-neutral-700 py-2 text-sm">화</div>
+                        <div class="text-center font-semibold text-neutral-700 py-2 text-sm">수</div>
+                        <div class="text-center font-semibold text-neutral-700 py-2 text-sm">목</div>
+                        <div class="text-center font-semibold text-neutral-700 py-2 text-sm">금</div>
+                        <div class="text-center font-semibold text-blue-500 py-2 text-sm">토</div>
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div id="calendarGrid" class="grid grid-cols-7 gap-2">
+                        <!-- Calendar days will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-8 text-neutral-400 text-xs">
+            로컬 저장 • 개인정보 안전
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
